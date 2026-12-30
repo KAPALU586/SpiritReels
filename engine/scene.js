@@ -154,6 +154,10 @@ for(const k in nums)nums[k].visible=false
  if(vs&&WIDE&&!cl&&!['behind','fly','sky'].includes(s.cam)){const k=tall?.8:.66;p=p.map((v,i)=>l[i]+(v-l[i])*k);const up=Math.max(...s.who.slice(0,2).map(w=>cast[w].move?.by||0));if(up>1.5){l[1]+=up*.35;p[1]+=up*.25;p[2]+=up*.9}}
  if(held&&['close','closeside'].includes(s.cam)){fv=47;p[2]+=1.7;l[0]+=held*(s.cam==='closeside'?.95:.7)*lead.L.s;l[1]+=.1}
  {const big=!cl&&!vs&&['push','low','side'].includes(s.cam)&&(s.items||[]).map(x=>ITEMS[x.k].at);if(big&&big.includes('back')){p[2]*=1.3;p[1]+=.8;l[1]-=.3}else if(big&&big.includes('ground')){p[2]*=1.24;p[1]+=.5;l[0]+=.5}}
+ // livelier camera: fast swoop into each shot, steady push-in, lower close-ups, gentle handheld drift
+ if(!['sky','wall','bell','fly','fist','crash','eyes','top'].includes(s.cam)){const inn=(1-Math.min(1,Math.max(0,tl)/.45))**3,side=i%2?1:-1,k=1+.22*inn-.07*ease(u),a=side*.3*inn,dx=(p[0]-l[0])*k,dz=(p[2]-l[2])*k;
+  p=[l[0]+dx*Math.cos(a)+dz*Math.sin(a),l[1]+(p[1]-l[1])*k,l[2]-dx*Math.sin(a)+dz*Math.cos(a)];if(cl){p[1]-=.75;l[1]+=.15}
+  p[0]+=Math.sin(t*2.3)*.05+Math.sin(t*3.7)*.025;p[1]+=Math.sin(t*2.9+1)*.045}
  const sh=(('flash' in fx||'monster' in fx)?.2*Math.max(.1,1-(t-s.t0)*1.5):0)+shake,lim={room:9.3,school:9,basement:8.5,castle:8.6,chapel:7.6,balcony:9,rooftop:15,arena:17}[s.place]||40;p[0]=Math.max(-lim,Math.min(lim,p[0]))+Math.sin(t*1.1)*.06
  cam.fov=fv;cam.updateProjectionMatrix();cam.position.set(p[0]+Math.sin(t*61)*sh,p[1]+Math.cos(t*53)*sh,p[2]);cam.lookAt(...l);cam.rotateZ(s.cam==='tilt'?.16:s.cam==='crash'?-.05:0);if(s.view){const [vx,vy,vz]=s.view;cam.setViewOffset(W,H,(1-1/vz)*W/2-vx*W/vz,(1-1/vz)*H/2-vy*H/vz,W/vz,H/vz)}else if(cam.view)cam.clearViewOffset();cam.updateMatrixWorld();fill.position.set(p[0]-2,p[1]+1.5,p[2]-1);fill.color.set(red?0xffc0c0:s.time==='blood'?0xffd8d0:s.time==='night'?0xdfe6ff:0xfff4e8);fill.intensity=s.time==='blood'?85:late?(cl?20:34):s.time==='night'?(cl?42:65):s.place==='basement'?60:26
  return {fx,ev,tl,acts,lead,vs}}
